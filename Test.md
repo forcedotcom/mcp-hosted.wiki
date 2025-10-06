@@ -1,1 +1,0 @@
-This page is only a test.

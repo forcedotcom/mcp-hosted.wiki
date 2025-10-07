@@ -41,7 +41,7 @@ Claude Desktop can be configured using a special Claude Desktop Extensions file,
 
 > **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
 
-1. Download salesforce-hosted-mcp-servers.dxt from this [GitHub repository](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt).
+1. Download salesforce-hosted-mcp-servers.dxt from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.dxt).
 This is the Claude Desktop Extensions (DXT) file for Salesforce Hosted MCP Servers.
 2. Double-click the salesforce-hosted-mcp-servers.dxt file.
 The Claude desktop client opens and shows the Salesforce extension.

@@ -28,3 +28,7 @@ Dynamic client registration in OAuth is a process that allows a client applicati
 This can be useful in consumer applications, but is problematic in the enterprise. Salesforce admins need to retain control of which applications can access their org using APIs, so dynamic client registration is not supported. Given the security challenges, there are no plans on the roadmap to pursue this direction.
 
 Some MCP clients may only be able to authenticate via dynamic client registration, and those are not supported. Work with the vendor of that client application to explore other options that maintain the trust required to interact with Salesforce. The other clients documented here illustrate a path forward.
+
+### Next Step
+
+Next, you will [log into your target org](https://github.com/forcedotcom/mcp-hosted/wiki/Log-Into-Your-Target-Org).

@@ -7,4 +7,4 @@ When you configure your MCP client and initiate its authentication, it will open
 
 ### Next Step
 
-Next, you will [log into your target org](https://github.com/forcedotcom/mcp-hosted/wiki/Log-Into-Your-Target-Org).
+Next, you will [configure your MCP client](https://github.com/forcedotcom/mcp-hosted/wiki/Configure-Your-MCP-Client).

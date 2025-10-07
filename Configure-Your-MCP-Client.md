@@ -25,7 +25,7 @@ In paid versions of Claude, you use connectors to connect the client to MCP serv
     1. If you’re on a Team or Enterprise plan, select Organization connectors.
 2. Click **Add custom connector**.
 3. Enter a name for the connector.
-4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
+4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
     1. For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
     2. For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
     3. Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
@@ -47,7 +47,7 @@ This is the Claude Desktop Extensions (DXT) file for Salesforce Hosted MCP Serve
 The Claude desktop client opens and shows the Salesforce extension.
 3. Click **Install**.
 4. Enter an MCP server name in **Server Name**.
-Choose a server name from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md).
+Choose a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
 5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
 6. Enable the extension using the toggle.
     1. If you encounter an error, quit and restart Claude.
@@ -84,7 +84,7 @@ Cursor is an AI-driven code editor that supports MCP.
 
 1. Replace placeholder values in the `mcp.json` file.
     1. If you're connecting to a scratch or sandbox org, change the URL to [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME).
-    2. Replace `SERVER-NAME` with a server name from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md).
+    2. Replace `SERVER-NAME` with a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
     3. Replace `CONSUMER-KEY` with the consumer key that you saved from the external client app.
 
 This example `mcp.json` file is configured to connect Cursor to the sobject-all server in a Developer org.

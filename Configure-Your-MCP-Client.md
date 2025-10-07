@@ -108,3 +108,8 @@ This example `mcp.json` file is configured to connect Cursor to the sobject-all 
 ```
 
 You can now test the client's connection to the MCP server using Cursor’s sidebar. You may need to restart Cursor for it to recognize the server and its tools.
+
+
+### Next Step
+
+Next, you will [test your MCP client](https://github.com/forcedotcom/mcp-hosted/wiki/Test-Your-MCP-Client).

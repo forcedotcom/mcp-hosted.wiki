@@ -1,10 +1,10 @@
-# Introduction
+## Introduction
 
 Your Salesforce org will use an External Client App to register and enable third-party applications to integrate with your org using APIs and security controls.
 
 > **Note**: you need to create an External Client App to connect an MCP client. Do not attempt to use Connected Apps. Connected Apps are a legacy construct that do not work and will not be supported. External Client Apps represent the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5).
 
-# Create an External Client App
+## Create an External Client App
 
 1. From Setup, in the Quick Find box, enter external client, and then select **External Client App Manager**.
 2. Click **New External Client App**.

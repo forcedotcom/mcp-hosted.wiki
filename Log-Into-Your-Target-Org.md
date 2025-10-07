@@ -1,5 +1,3 @@
-## Log Into Your Target Org
-
 When you configure your MCP client and initiate its authentication, it will open a web browser to authenticate into your org via OAuth. To prepare for this, additional steps are sometimes needed for the authentication to succeed. Since the MCP spec does not have special provisions for systems like Salesforce with multiple tenants, we recommend the following steps:
 
 1. Log out of _all_ other Salesforce orgs.

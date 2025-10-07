@@ -7,3 +7,4 @@ To enable this beta, follow these steps as an administrative user with the Custo
 
 With this feature, you’ll make API calls to your org. API usage counts against your org’s API quota.
 
+Next, you will [create an External Client App](https://github.com/forcedotcom/mcp-hosted/wiki/Create-an-External-Client-App).

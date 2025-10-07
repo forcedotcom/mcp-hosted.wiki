@@ -1,28 +1,19 @@
 # Introduction
 
-Connecting an external MCP client to the Salesforce hosted MCP server requires creating an External Client App in the target org. External Client Apps are the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5), purpose-built for secure integrations with future-ready packaging. While Connected Apps were designed to reduce friction during setup, ECAs provide a cleaner, org-scoped framework with better governance, packaging alignment, and security boundaries.
+Your Salesforce org will use an External Client App to register and enable third-party applications to integrate with your org using APIs and security controls.
 
-## Key Advantages of External Client Apps
-
-* Built for Second Generation Packaging (2GP) and modular deployment
-* Scoped access replaces globally visible Connected Apps
-* Clear separation of developer vs admin control surfaces
-* Modern security model
-
-> **Note**: you need to create an External Client App to connect an MCP client. Connected Apps do not and will not work.
+> **Note**: you need to create an External Client App to connect an MCP client. Do not attempt to use Connected Apps. Connected Apps are a legacy construct that do not work and will not be supported. External Client Apps represent the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5).
 
 # Create an External Client App
-
-External client apps enable third-party applications to integrate with Salesforce using APIs and security protocols.
 
 1. From Setup, in the Quick Find box, enter external client, and then select **External Client App Manager**.
 2. Click **New External Client App**.
 3. Fill out the Basic Information section.
 4. In Callback URL, enter the applicable URL.
-    - Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of Claude or Cursor.
-    - Enter [https://claude.ai/api/mcp/auth_callback](https://claude.ai/api/mcp/auth_callback) for the web-based version of Claude.
+    1. Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of an MCP client like Cursor or Claude.
+    2. Enter [https://claude.ai/api/mcp/auth_callback](https://claude.ai/api/mcp/auth_callback) if you plan to use the web-based version of Claude.
 
-    For other clients, consult the provider’s documentation for the callback URL.
+For other clients, consult the provider’s documentation for the callback URL.
 
 1. In OAuth Scopes, add the **Manage user data via APIs (api)**, **Access the Salesforce API Platform (sfap_api)** and **Perform requests at any time (refresh_token, offline_access)** scopes. If you’re using prompt templates, add the **Access Einstein GPT services (einstein_gpt_api)** scope.
 2. Under Security:
@@ -33,3 +24,10 @@ External client apps enable third-party applications to integrate with Salesforc
 4. Click **Settings**, then click **Consumer Key and Secret** under OAuth Settings to get the consumer key.
 Store the consumer key for later use.
 
+### Note on Dynamic Client Registration
+
+Dynamic client registration in OAuth is a process that allows a client application to register with an OAuth 2.0 authorization server programmatically, rather than through a manual process. Such a process would create the External Client App when the first user attempted to connect, sidestepping the setup steps outlined above.
+
+This can be useful in consumer applications, but is problematic in the enterprise. Salesforce admins need to retain control of which applications can access their org using APIs, so dynamic client registration is not supported. Given the security challenges, there are no plans on the roadmap to pursue this direction.
+
+Some MCP clients may only be able to authenticate via dynamic client registration, and those are not supported. Work with the vendor of that client application to explore other options that maintain the trust required to interact with Salesforce. The other clients documented here illustrate a path forward.

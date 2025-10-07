@@ -21,6 +21,8 @@ Your Salesforce org will use an External Client App to register and enable third
 4. Click **Settings**, then click **Consumer Key and Secret** under OAuth Settings to get the consumer key.
 Store the consumer key for later use.
 
+> **Note**: the OAuth scope mentioned in Step 5 will change when the Spring 26 release becomes generally available. An additional OAuth scope will be required to use MCP.
+
 ## Note on Dynamic Client Registration
 
 Dynamic client registration in OAuth is a process that allows a client application to register with an OAuth 2.0 authorization server programmatically, rather than through a manual process. Such a process would create the External Client App when the first user attempted to connect, sidestepping the setup steps outlined above.

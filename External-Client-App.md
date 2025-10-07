@@ -1,3 +1,14 @@
+Connecting an external MCP client to the Salesforce hosted MCP server requires creating an External Client App in the target org. External Client Apps are the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5), purpose-built for secure integrations with future-ready packaging. While Connected Apps were designed to reduce friction during setup, ECAs provide a cleaner, org-scoped framework with better governance, packaging alignment, and security boundaries.
+
+### Key Advantages of External Client Apps
+
+* Built for **Second Generation Packaging (2GP) and modular deployment
+* Scoped access replaces globally visible Connected Apps
+* Clear separation of developer vs admin control surfaces
+* Modern security model
+
+> **Note**: you need to create an External Client App to connect an MCP client. Connected Apps do not and will not work.
+
 # Create an External Client App
 
 External client apps enable third-party applications to integrate with Salesforce using APIs and security protocols.

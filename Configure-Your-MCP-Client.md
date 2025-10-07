@@ -1,0 +1,111 @@
+You’ll need an MCP client to connect to the Salesforce hosted MCP server. Many MCP clients are available, and SDKs exist to create your own using widely-available LLMs. It is beyond the scope of this documentation to capture detailed setup information for every MCP client, so you may need to contact the vendor that supports your chosen client for details on which authentication options supported and how to configure them. The MCP clients listed here have been tested by Salesforce.
+
+> **Note**: if you're having trouble authenticating via the steps below, make sure to follow the previous steps to Log Into Your Target Org.
+
+## Optional: Install Node and MCP Remote
+
+Some applications can be configured to work with the Salesforce hosted MCP server with the help of the [mcp-remote package](https://www.npmjs.com/package/mcp-remote) and [Node.js](https://nodejs.org/en). The use of this locally-installed software works around limitations of the MCP client apps that do not support the full range of authentication options.
+
+If you choose this path, install those packages as per their instructions from the respective web sites, and verify the installation via the command line or Terminal using the commands `node -v` and `npm -v`. (Each one should return successfully and show the version number of the installed software.)
+
+### Note on the Security of mcp-remote
+
+> **Important note**: `mcp-remote` acts as a proxy for every MCP request, so be sure that you are comfortable using that software as part of your configuration. Understand that you do so at your own risk.
+> Since it is open source, you have the option of inspecting the `mcp-remote` code directly. If you are not comfortable or confident in that open source option, select a different client that supports the required authentication—but be aware that it may require a paid account or license.
+
+## Claude
+
+Since [Anthropic](https://www.anthropic.com/) authored the [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing. The paid versions of Claude are easiest to configure, though developer modes exist that can work with a free account—as long as you also install Node and `mcp-remote`.
+
+### Paid Versions of Claude
+
+In paid versions of Claude, you use connectors to connect the client to MCP servers. This does not require any software to be installed locally.
+
+1. Go to **Settings** | **Connectors**, then 
+    1. If you’re on a Team or Enterprise plan, select Organization connectors.
+2. Click **Add custom connector**.
+3. Enter a name for the connector.
+4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    1. For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
+    2. For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
+    3. Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
+1. In Advanced settings, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Add**.
+2. Click **Connect** next to the connector you created.
+    1. Claude will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to Claude.
+
+If authentication completed successfully, you can also click **Configure** to configure the tools available in the MCP server you’ve chosen, allowing you to adjust permission settings.
+
+### Using Claude Desktop in Developer Mode
+
+Claude Desktop can be configured using a special Claude Desktop Extensions file, which makes it easier to specify the `mcp-remote` options needed to authenticate.
+
+> **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
+
+1. Download salesforce-hosted-mcp-servers.dxt from this [GitHub repository](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt).
+This is the Claude Desktop Extensions (DXT) file for Salesforce Hosted MCP Servers.
+2. Double-click the salesforce-hosted-mcp-servers.dxt file.
+The Claude desktop client opens and shows the Salesforce extension.
+3. Click **Install**.
+4. Enter an MCP server name in **Server Name**.
+Choose a server name from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md).
+5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
+6. Enable the extension using the toggle.
+    1. If you encounter an error, quit and restart Claude.
+
+You can now test the client’s connection to the MCP server using Claude’s chatbot features. 
+
+# Configure Cursor in Developer Mode
+
+Cursor is an AI-driven code editor that supports MCP.
+
+> **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
+
+1. Select **Cursor** | **Settings** | **Cursor Settings** | **MCP**
+2. Click **New MCP Server**. This creates a file called `mcp.json`.
+3. Replace the contents of `mcp.json` file with this code.
+
+```json
+{
+    "mcpServers": {
+        "Salesforce": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote@0.1.18",
+                "https://api.salesforce.com/platform/mcp/v1-beta.2/SERVER-NAME",
+                "8080",
+                "--static-oauth-client-info",
+                "{\"client_id\":\"CONSUMER-KEY\",\"client_secret\":\"\"}"
+            ]
+        }
+    }
+}
+```
+
+1. Replace placeholder values in the `mcp.json` file.
+    1. If you're connecting to a scratch or sandbox org, change the URL to [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME).
+    2. Replace `SERVER-NAME` with a server name from the [list of available servers](https://github.com/rossbelmont/sfdc-hosted-mcp-server-dxt/blob/main/available-mcp-servers.md).
+    3. Replace `CONSUMER-KEY` with the consumer key that you saved from the external client app.
+
+This example `mcp.json` file is configured to connect Cursor to the sobject-all server in a Developer org.
+
+```json
+{
+    "mcpServers": {
+        "Salesforce": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote@0.1.18",
+                "https://api.salesforce.com/platform/mcp/v1-beta.2/platform/sobject-all",
+                "8080",
+                "--static-oauth-client-info",
+                "{\"client_id\":\"123my456consumer7890key\",\"client_secret\":\"\"}"
+            ]
+        }
+    }
+}
+```
+
+You can now test the client's connection to the MCP server using Cursor’s sidebar.
+

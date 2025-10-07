@@ -4,7 +4,7 @@ Connecting an external MCP client to the Salesforce hosted MCP server requires c
 
 ## Key Advantages of External Client Apps
 
-* Built for **Second Generation Packaging (2GP) and modular deployment
+* Built for Second Generation Packaging (2GP) and modular deployment
 * Scoped access replaces globally visible Connected Apps
 * Clear separation of developer vs admin control surfaces
 * Modern security model

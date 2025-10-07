@@ -54,11 +54,11 @@ Choose a server name from the [list of available servers](https://github.com/ros
 
 You can now test the client’s connection to the MCP server using Claude’s chatbot features. 
 
-# Configure Cursor in Developer Mode
+## Cursor (Developer Mode)
 
 Cursor is an AI-driven code editor that supports MCP.
 
-> **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
+> **Note**: this option requires Node and `mcp-remote` to be installed, since it is not possible to supply the Client ID in the configuration any other way. See the security note above re: the implications of doing this.
 
 1. Select **Cursor** | **Settings** | **Cursor Settings** | **MCP**
 2. Click **New MCP Server**. This creates a file called `mcp.json`.
@@ -108,4 +108,3 @@ This example `mcp.json` file is configured to connect Cursor to the sobject-all 
 ```
 
 You can now test the client's connection to the MCP server using Cursor’s sidebar.
-

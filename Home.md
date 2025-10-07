@@ -1,4 +1,4 @@
-# Enable the Beta
+## Enable the Beta
 To enable this beta, follow these steps. You must have either the Modify All Data or the Customize Application permission.
 
 * From **Setup**, in the **Quick Find** box, enter `User Interface`, and then select **User Interface**.

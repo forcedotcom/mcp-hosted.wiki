@@ -4,3 +4,7 @@ When you configure your MCP client and initiate its authentication, it will open
 2. Using your default browser, log into the org that you want to access from your MCP client.
     1. This should be the org in which you created the External Client App in the previous section.
 3. Keep the browser open, since the MCP client will open a new tab in that browser window in a later step.
+
+### Next Step
+
+Next, you will [log into your target org](https://github.com/forcedotcom/mcp-hosted/wiki/Log-Into-Your-Target-Org).

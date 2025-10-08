@@ -41,13 +41,11 @@ Claude Desktop can be configured using a special Claude Desktop extension file, 
 
 > **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
 
-1. Download salesforce-hosted-mcp-servers.mcpb from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb).
-This is the Claude Desktop Extensions (DXT) file for Salesforce Hosted MCP Servers.
-2. Double-click the salesforce-hosted-mcp-servers.mcpb file.
-The Claude desktop client opens and shows the Salesforce extension.
+1. Download `salesforce-hosted-mcp-servers.mcpb` from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb). This is the extension file for Salesforce Hosted MCP Servers.
+2. Double-click the `salesforce-hosted-mcp-servers.mcpb` file. The Claude desktop client opens and shows the Salesforce extension.
 3. Click **Install**.
-4. Enter an MCP server name in **Server Name**.
-Choose a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
+4. Enter an MCP server name in **Server Name**. Choose a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers), and prepend it with `sandbox/` for sandboxes and scratch orgs.
+    1. For example, to use the `platform/sobject-all` server in a sandbox or scratch org, enter `sandbox/platform/sobject-all`.
 5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
 6. Enable the extension using the toggle.
     1. If you encounter an error, quit and restart Claude.

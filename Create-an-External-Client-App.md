@@ -24,7 +24,7 @@ Store the consumer key for later use.
 
 > **⚠️ Note**: the External Client App may not be immediately available for use with your MCP client. Depending on your geographical location, it may need up to 30 minutes to become available and operational worldwide. (It’s similar to registering a new domain with DNS.)
 
-### Next Step
+## Next Step
 
 Next, you will [log into your target org](https://github.com/forcedotcom/mcp-hosted/wiki/Log-Into-Your-Target-Org).
 

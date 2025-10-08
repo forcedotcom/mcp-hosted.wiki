@@ -107,9 +107,16 @@ This example `mcp.json` file is configured to connect Cursor to the sobject-all 
 }
 ```
 
-You can now test the client's connection to the MCP server using Cursor’s sidebar. You may need to restart Cursor for it to recognize the server and its tools.
+You can now test the client's connection to the MCP server using Cursor’s sidebar.
 
+### Troubleshooting with Cursor
+MCP is early in its evolution, and different clients have different levels of maturity. If you run into trouble with Cursor, try the following:
 
-### Next Step
+- Quit and restart Cursor; that can help the process it uses to recognize the server and its tools.
+	- Force quit if necessary.
+- Toggle the server on Cursor’s MCP Servers settings page a few times, waiting a few minutes in between each toggle.
+- Clear the local auth cache by executing `rm -rf ~/.mcp-auth` on the command line or in Terminal.
+
+## Next Step
 
 Next, you will [test your MCP client](https://github.com/forcedotcom/mcp-hosted/wiki/Test-Your-MCP-Client).

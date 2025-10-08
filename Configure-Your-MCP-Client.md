@@ -37,7 +37,7 @@ If authentication completed successfully, you can also click **Configure** to co
 
 ### Using Claude Desktop in Developer Mode
 
-Claude Desktop can be configured using an extension, which makes it easier to specify the options needed to authenticate.
+Claude Desktop can be configured using an [extension](https://www.anthropic.com/engineering/desktop-extensions), which makes it easier to specify the options needed to authenticate.
 
 > **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
 

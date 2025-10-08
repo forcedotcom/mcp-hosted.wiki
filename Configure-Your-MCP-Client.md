@@ -37,13 +37,13 @@ If authentication completed successfully, you can also click **Configure** to co
 
 ### Using Claude Desktop in Developer Mode
 
-Claude Desktop can be configured using a special Claude Desktop Extensions file, which makes it easier to specify the `mcp-remote` options needed to authenticate.
+Claude Desktop can be configured using a special Claude Desktop extension file, which makes it easier to specify the `mcp-remote` options needed to authenticate.
 
 > **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
 
-1. Download salesforce-hosted-mcp-servers.dxt from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.dxt).
+1. Download salesforce-hosted-mcp-servers.mcpb from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb).
 This is the Claude Desktop Extensions (DXT) file for Salesforce Hosted MCP Servers.
-2. Double-click the salesforce-hosted-mcp-servers.dxt file.
+2. Double-click the salesforce-hosted-mcp-servers.mcpb file.
 The Claude desktop client opens and shows the Salesforce extension.
 3. Click **Install**.
 4. Enter an MCP server name in **Server Name**.

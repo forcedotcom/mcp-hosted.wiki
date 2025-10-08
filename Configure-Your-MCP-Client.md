@@ -37,15 +37,17 @@ If authentication completed successfully, you can also click **Configure** to co
 
 ### Using Claude Desktop in Developer Mode
 
-Claude Desktop can be configured using a special Claude Desktop extension file, which makes it easier to specify the `mcp-remote` options needed to authenticate.
+Claude Desktop can be configured using an extension, which makes it easier to specify the options needed to authenticate.
 
 > **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
 
-1. Download `salesforce-hosted-mcp-servers.mcpb` from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb). This is the extension file for Salesforce Hosted MCP Servers.
+1. Download `salesforce-hosted-mcp-servers.mcpb` from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb). This is the extension for Salesforce Hosted MCP Servers.
 2. Double-click the `salesforce-hosted-mcp-servers.mcpb` file. The Claude desktop client opens and shows the Salesforce extension.
 3. Click **Install**.
-4. Enter an MCP server name in **Server Name**. Choose a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers), and prepend it with `sandbox/` for sandboxes and scratch orgs.
-    1. For example, to use the `platform/sobject-all` server in a sandbox or scratch org, enter `sandbox/platform/sobject-all`.
+4. Enter the URL of the desired server in **Server URL**, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    1. For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
+    2. For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
+    3. Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
 5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
 6. Enable the extension using the toggle.
     1. If you encounter an error, quit and restart Claude.

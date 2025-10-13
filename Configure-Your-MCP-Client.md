@@ -145,7 +145,7 @@ This example `mcp.json` file is configured to connect Cursor to the sobject-all 
 }
 ```
 
-You can now test the client's connection to the MCP server using Cursor’s sidebar.
+You can now test the client's connection to the MCP server using Cursor’s sidebar. The sidebar uses a natural language chatbot-style interface.
 
 ### Troubleshooting with Cursor
 MCP is early in its evolution, and different clients have different levels of maturity. If you run into trouble with Cursor, try the following:

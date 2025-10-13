@@ -13,6 +13,44 @@ If you choose this path, install those packages as per their instructions from t
 > **Important note**: `mcp-remote` acts as a proxy for every MCP request, so be sure that you are comfortable using that software as part of your configuration. Understand that you do so at your own risk.
 > Since it is open source, you have the option of inspecting the `mcp-remote` code directly. If you are not comfortable or confident in that open source option, select a different client that supports the required authentication—but be aware that it may require a paid account or license.
 
+## Postman
+
+Postman can be configured to authenticate with the Salesforce hosted MCP server using OAuth 2.0 with PKCE (Proof Key for Code Exchange).
+
+- Open Postman and create a new request
+- Click the icon next to the label **Untitled Request** and select **MCP**
+- In the main text input below the **Untitled Request** label, switch the dropdown value from STDIO to **HTTP** and paste the URL of your chosen MCP server. To assemble the URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    - For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
+    - For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
+    - Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
+- Navigate to the **Authorization** tab
+- Set **Auth Type** to **OAuth 2.0**
+- Set **Add authorization data to** to **Request Headers**
+- Click **Configure New Token** in the right-hand pane and enter the following values:
+  - **Token Name**: Enter a descriptive name (example: `Postman Sandbox`)
+  - **Grant Type**: Select **Authorization Code (With PKCE)**
+  - **Callback URL**: leave the following URL `https://oauth.pstmn.io/v1/callback` in place, and be sure it matches the callback URL in the External Client App.
+    - Check the box for **Authorize using browser**
+  - **Auth URL**: Enter the authorization URL, and note that the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    - For a Developer org, use `https://login.salesforce.com/services/oauth2/authorize`.
+    - For scratch or sandbox orgs, use `https://test.salesforce.com/services/oauth2/authorize`.
+  - **Access Token URL**: Enter the token URL, and note that the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    - For a Developer org, use `https://login.salesforce.com/services/oauth2/token`.
+    - For scratch or sandbox orgs, use `https://test.salesforce.com/services/oauth2/token`.
+  - **Client ID**: Paste the consumer key that you saved from the external client app.
+  - **Client Secret**: Leave this blank. (Using PKCE enables you to omit the client secret).
+  - **Code Challenge Method**: Select **SHA-256**.
+  - **Code Verifier**: Leave blank (automatically generated).
+  - **Scope**: `api sfap_api refresh_token einstein_gpt_api`
+  - **State**: Leave blank.
+  - **Client Authentication**: Select **Send client credentials in body**.
+- Click **Get New Access Token**. A browser window opens for Salesforce authentication.
+- Log in with your Salesforce credentials if needed, and authorize the application when prompted. 
+	- **Note**: you may need to enable pop-up windows in your browser.
+- When you return to Postman, click the **Use Token** button if presented with the **Manage Access Tokens** modal window so that Postman can capture and use the token.
+
+You can now test the connection to the MCP server using Postman's request features. If you’re interested in this, jump to this next step.
+
 ## Claude
 
 Since [Anthropic](https://www.anthropic.com/) authored the [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing. The paid versions of Claude are easiest to configure, though developer modes exist that can work with a free account—as long as you also install Node and `mcp-remote`.

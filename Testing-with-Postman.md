@@ -55,7 +55,7 @@ To test the `soqlQuery` tool:
 - Click **Run** in the upper right corner
 - View the query results in the **Response** pane at the bottom
 
-The response shows the matching Account records with all requested fields. In the example above, you can see the Abbott Insurance account details including billing address, revenue, and employee count.
+The response shows the matching Account records with all requested fields.
 
 ## What to Try Next
 

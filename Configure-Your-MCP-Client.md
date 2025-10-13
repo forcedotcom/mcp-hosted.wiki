@@ -49,7 +49,7 @@ Postman can be configured to authenticate with the Salesforce hosted MCP server 
 	- **Note**: you may need to enable pop-up windows in your browser.
 - When you return to Postman, click the **Use Token** button if presented with the **Manage Access Tokens** modal window so that Postman can capture and use the token.
 
-You can now test the connection to the MCP server using Postman's request features. If you’re interested in this, jump to this next step.
+You can now test the connection to the MCP server using Postman's request features. If you’re interested in this, jump to [this next step](https://github.com/forcedotcom/mcp-hosted/wiki/Testing-with-Postman).
 
 ## Claude
 

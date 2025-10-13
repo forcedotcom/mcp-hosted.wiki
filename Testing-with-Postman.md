@@ -57,7 +57,7 @@ To test the `soqlQuery` tool:
 
 The response shows the matching Account records with all requested fields.
 
-![Running a SOQL query in Postman](/images/SOQLQueryinPostman.gif)
+![Running a SOQL query in Postman](./images/SOQLQueryinPostman.gif)
 
 ## What to Try Next
 

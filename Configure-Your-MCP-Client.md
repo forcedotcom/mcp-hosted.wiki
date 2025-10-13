@@ -15,7 +15,7 @@ If you choose this path, install those packages as per their instructions from t
 
 ## Postman
 
-Postman can be configured to authenticate with the Salesforce hosted MCP server using OAuth 2.0 with PKCE (Proof Key for Code Exchange).
+[Postman](https://learning.postman.com/docs/getting-started/overview/) can be configured to authenticate with the Salesforce hosted MCP server using OAuth 2.0 with PKCE (Proof Key for Code Exchange).
 
 - Open Postman and create a new request
 - Click the icon next to the label **Untitled Request** and select **MCP**

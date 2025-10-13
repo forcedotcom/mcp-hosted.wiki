@@ -29,7 +29,8 @@ If you choose this path, install those packages as per their instructions from t
 - Click **Configure New Token** in the right-hand pane and enter the following values:
   - **Token Name**: Enter a descriptive name (example: `Postman Sandbox`)
   - **Grant Type**: Select **Authorization Code (With PKCE)**
-  - **Callback URL**: leave the following URL `https://oauth.pstmn.io/v1/callback` in place, and be sure it matches the callback URL in the External Client App.
+  - **Callback URL**: leave the callback URL in place, and be sure it matches the callback URL in the External Client App.
+    - As of this writing, the callback URL for Postman is  `https://oauth.pstmn.io/v1/callback`, and the callback URL for the web browser version of Postman is `https://oauth.pstmn.io/v1/browser-callback`. Consult Postman's documentation if you're unsure.
     - Check the box for **Authorize using browser**
   - **Auth URL**: Enter the authorization URL, and note that the URL is different if you're using a Developer org versus a scratch org or sandbox.
     - For a Developer org, use `https://login.salesforce.com/services/oauth2/authorize`.

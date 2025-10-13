@@ -1,4 +1,4 @@
-Once you've configured Postman with OAuth 2.0 authentication for Salesforce, you can test the MCP server by calling its tools. This page walks through basic testing scenarios to verify your connection is working correctly.
+[Once you've configured Postman with OAuth 2.0 authentication for Salesforce](https://github.com/forcedotcom/mcp-hosted/wiki/Configure-Your-MCP-Client#postman), you can test the MCP server by calling its tools. This page walks through basic testing scenarios to verify your connection is working correctly.
 
 ## Testing Tools Without Parameters
 

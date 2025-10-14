@@ -10,7 +10,7 @@ Your Salesforce org will use an External Client App to register and enable third
 2. Click **New External Client App**.
 3. Fill out the Basic Information section.
 4. In Callback URL, enter the applicable URL.
-    1. Enter [https://oauth.pstmn.io/v1/callback](https://oauth.pstmn.io/v1/callback) to Postman's MCP capability via HTTP (_not_ STDIO).
+    1. Enter [https://oauth.pstmn.io/v1/callback](https://oauth.pstmn.io/v1/callback) to use Postman's MCP capability via HTTP (_not_ STDIO). If you happen to be using the web browser version of Postman, enter [https://oauth.pstmn.io/v1/browser-callback](https://oauth.pstmn.io/v1/browser-callback) instead. Consult Postman's documentation if you're unsure.
     2. Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of an MCP client like Cursor or Claude.
     3. Enter [https://claude.ai/api/mcp/auth_callback](https://claude.ai/api/mcp/auth_callback) if you plan to use the web-based version of Claude. (For other clients, consult the provider’s documentation for the callback URL.)
 1. In OAuth Scopes, add the **Manage user data via APIs (api)**, **Access the Salesforce API Platform (sfap_api)** and **Perform requests at any time (refresh_token, offline_access)** scopes. If you’re using prompt templates, add the **Access Einstein GPT services (einstein_gpt_api)** scope.

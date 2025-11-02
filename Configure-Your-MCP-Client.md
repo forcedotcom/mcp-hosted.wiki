@@ -20,9 +20,9 @@ If you choose this path, install those packages as per their instructions from t
 - Open Postman and create a new request
 - Click the icon next to the label **Untitled Request** and select **MCP**
 - In the main text input below the **Untitled Request** label, switch the dropdown value from STDIO to **HTTP** and paste the URL of your chosen MCP server. To assemble the URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
-    - For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
-    - For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
-    - Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
+    - For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
+    - For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    - Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/*sobject-all*`.
 - Navigate to the **Authorization** tab
 - Set **Auth Type** to **OAuth 2.0**
 - Set **Add authorization data to** to **Request Headers**
@@ -65,9 +65,9 @@ In paid versions of Claude, you use connectors to connect the client to MCP serv
 2. Click **Add custom connector**.
 3. Enter a name for the connector.
 4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
-    1. For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
-    2. For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
-    3. Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
+    1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
+    2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/*sobject-all*`.
 1. In Advanced settings, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Add**.
 2. Click **Connect** next to the connector you created.
     1. Claude will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to Claude.
@@ -84,9 +84,9 @@ Claude Desktop can be configured using an [extension](https://www.anthropic.com/
 2. Double-click the `salesforce-hosted-mcp-servers.mcpb` file. The Claude desktop client opens and shows the Salesforce extension.
 3. Click **Install**.
 4. Enter the URL of the desired server in **Server URL**, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
-    1. For a Developer org, use [https://api.salesforce.com/platform/mcp/v1-beta.2/](https://api.salesforce.com/platform/mcp/v1-beta.2/)SERVER-NAME.
-    2. For scratch or sandbox orgs, use [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/)SERVER-NAME.
-    3. Example: to use the `sobject-all` server in a scratch org, enter [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all).
+    1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
+    2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/*sobject-all*`.
 5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
 6. Enable the extension using the toggle.
     1. If you encounter an error, quit and restart Claude.
@@ -111,7 +111,7 @@ Cursor is an AI-driven code editor that supports MCP.
             "args": [
                 "-y",
                 "mcp-remote@0.1.18",
-                "https://api.salesforce.com/platform/mcp/v1-beta.2/SERVER-NAME",
+                "https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>",
                 "8080",
                 "--static-oauth-client-info",
                 "{\"client_id\":\"CONSUMER-KEY\",\"client_secret\":\"\"}"
@@ -122,7 +122,7 @@ Cursor is an AI-driven code editor that supports MCP.
 ```
 
 1. Replace placeholder values in the `mcp.json` file.
-    1. If you're connecting to a scratch or sandbox org, change the URL to [https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME](https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/SERVER-NAME).
+    1. If you're connecting to a scratch or sandbox org, change the URL to `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
     2. Replace `SERVER-NAME` with a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
     3. Replace `CONSUMER-KEY` with the consumer key that you saved from the external client app.
 

@@ -9,6 +9,7 @@ Your Salesforce org will use an External Client App to register and enable third
 1. From Setup, in the Quick Find box, enter external client, and then select **External Client App Manager**.
 2. Click **New External Client App**.
 3. Fill out the Basic Information section.
+3. Expand the section labeled **API (Enable OAuth Settings)** and click the **Enable OAuth** checkbox.
 4. In Callback URL, enter the applicable URL.
     1. Enter [https://oauth.pstmn.io/v1/callback](https://oauth.pstmn.io/v1/callback) to use Postman's MCP capability via HTTP (_not_ STDIO). If you happen to be using the web browser version of Postman, enter [https://oauth.pstmn.io/v1/browser-callback](https://oauth.pstmn.io/v1/browser-callback) instead. Consult Postman's documentation if you're unsure.
     2. Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of an MCP client like Cursor or Claude.
@@ -20,7 +21,7 @@ Your Salesforce org will use an External Client App to register and enable third
     1. **Access Einstein GPT services (einstein_gpt_api)**
     1. ℹ️ This step will change when this feature becomes generally available. An additional OAuth scope will be required to use MCP.
 2. Under Security:
-    1. Select **Issue JSON Web Token (JWT)-based access tokens for named users**.
+    1. Select **Issue JSON Web Token (JWT)-based access tokens for named users**. 
     2. Select **Require Proof Key for Code Exchange (PKCE) extension for Supported Authorization Flows**.
     3. Deselect all other options.
 3. Click **Create**.

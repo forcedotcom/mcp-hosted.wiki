@@ -4,7 +4,7 @@ You’ll need an MCP client to connect to the Salesforce hosted MCP server. Many
 
 ## Optional: Install Node and MCP Remote
 
-Some applications can be configured to work with the Salesforce hosted MCP server with the help of the [mcp-remote package](https://www.npmjs.com/package/mcp-remote) and [Node.js](https://nodejs.org/en). The use of this locally-installed software works around limitations of the MCP client apps that do not support the full range of authentication options.
+Some applications can be configured to work with the Salesforce hosted MCP server with the help of the [mcp-remote package](https://www.npmjs.com/package/mcp-remote) and [Node.js](https://nodejs.org/en). The use of this locally-installed software works around limitations of the MCP client apps that do not support the full range of authentication options. Software installed locally is often helpful for developers experimenting with new capabilities.
 
 If you choose this path, install those packages as per their instructions from the respective web sites, and verify the installation via the command line or Terminal using the commands `node -v` and `npm -v`. (Each one should return successfully and show the version number of the installed software.)
 
@@ -52,18 +52,12 @@ If you choose this path, install those packages as per their instructions from t
 
 You can now test the connection to the MCP server using Postman's request features. If you’re interested in this, jump to [this next step](https://github.com/forcedotcom/mcp-hosted/wiki/Testing-with-Postman).
 
-## Claude
+## ChatGPT
 
-Since [Anthropic](https://www.anthropic.com/) authored the [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing. The paid versions of Claude are easiest to configure, though developer modes exist that can work with a free account—as long as you also install Node and `mcp-remote`.
+As of this writing, ChatGPT supports MCP servers via their developer mode. Refer to [OpenAI's documentation on that feature set](https://platform.openai.com/docs/guides/developer-mode) for more information. OpenAI sometimes uses terms like "connector" or "app" interchangeably. 
 
-### Paid Versions of Claude
-
-In paid versions of Claude, you use connectors to connect the client to MCP servers. This does not require any software to be installed locally.
-
-1. Go to **Settings** | **Connectors**, then 
-    1. If you’re on a Team or Enterprise plan, select Organization connectors.
-2. Click **Add custom connector**.
-3. Enter a name for the connector.
+1. Navigate to the page allows creation of apps/connectors.
+3. Enter a name for the connector (e.g. `SalesforceTest`).
 4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
     1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
     2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
@@ -73,6 +67,25 @@ In paid versions of Claude, you use connectors to connect the client to MCP serv
     1. Claude will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to Claude.
 
 If authentication completed successfully, you can also click **Configure** to configure the tools available in the MCP server you’ve chosen, allowing you to adjust permission settings.
+
+## Claude
+
+Since [Anthropic](https://www.anthropic.com/) authored the original [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing. The paid versions of Claude are easiest to configure, though developer modes exist that can work with a free account—as long as you also install Node and `mcp-remote`.
+
+### Paid Versions of Claude
+
+In paid versions of Claude, you use connectors to connect the client to MCP servers. This does not require any software to be installed locally.
+
+1. Go to **Settings** | **Connectors**, then 
+    1. If you’re on a Team or Enterprise plan, select Organization connectors.
+2. Click **Add custom connector**.
+3. Enter a name for the connector, and an optional description.
+4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
+    1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
+    2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
+1. Under Authentication, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Create**.
+    1. ChatGPT will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to ChatGPT.
 
 ### Using Claude Desktop in Developer Mode
 

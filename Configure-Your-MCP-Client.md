@@ -21,8 +21,8 @@ If you choose this path, install those packages as per their instructions from t
 - Click the icon next to the label **Untitled Request** and select **MCP**
 - In the main text input below the **Untitled Request** label, switch the dropdown value from STDIO to **HTTP** and paste the URL of your chosen MCP server. To assemble the URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
     - For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
-    - For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
-    - Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
+    - For sandbox or scratch orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    - Example: to use the `sobject-all` server in a sandbox org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
 - Navigate to the **Authorization** tab
 - Set **Auth Type** to **OAuth 2.0**
 - Set **Add authorization data to** to **Request Headers**
@@ -30,7 +30,7 @@ If you choose this path, install those packages as per their instructions from t
   - **Token Name**: Enter a descriptive name (example: `Postman Sandbox`)
   - **Grant Type**: Select **Authorization Code (With PKCE)**
   - **Callback URL**: leave the callback URL in place, and be sure it matches the callback URL in the External Client App.
-    - As of this writing, the callback URL for Postman is  `https://oauth.pstmn.io/v1/callback`, and the callback URL for the web browser version of Postman is `https://oauth.pstmn.io/v1/browser-callback`. Consult Postman's documentation if you're unsure.
+    - As of this writing, the callback URL for Postman is `https://oauth.pstmn.io/v1/callback`, and the callback URL for the web browser version of Postman is `https://oauth.pstmn.io/v1/browser-callback`. Consult Postman's documentation if you're unsure.
     - Check the box for **Authorize using browser**
   - **Auth URL**: Enter the authorization URL, and note that the URL is different if you're using a Developer org versus a scratch org or sandbox.
     - For a Developer org, use `https://login.salesforce.com/services/oauth2/authorize`.
@@ -54,19 +54,18 @@ You can now test the connection to the MCP server using Postman's request featur
 
 ## ChatGPT
 
-As of this writing, ChatGPT supports MCP servers via their developer mode. Refer to [OpenAI's documentation on that feature set](https://platform.openai.com/docs/guides/developer-mode) for more information. OpenAI sometimes uses terms like "connector" or "app" interchangeably. 
+As of this writing, ChatGPT supports MCP servers via their developer mode. Refer to [OpenAI's documentation on that feature set](https://platform.openai.com/docs/guides/developer-mode) for more information. OpenAI sometimes uses different terms like "connector" or "app." 
 
 1. Navigate to the page allows creation of apps/connectors.
 3. Enter a name for the connector (e.g. `SalesforceTest`).
 4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
     1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
-    2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
-    3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
-1. In Advanced settings, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Add**.
-2. Click **Connect** next to the connector you created.
-    1. Claude will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to Claude.
+    2. For sandbox or scratch orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    3. Example: to use the `sobject-all` server in a sandbox org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
+1. Under Authentication, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Create**.
+    1. ChatGPT will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to ChatGPT.
 
-If authentication completed successfully, you can also click **Configure** to configure the tools available in the MCP server you’ve chosen, allowing you to adjust permission settings.
+You can now test the client’s connection to the MCP server using ChatGPT’s chatbot features. As of this writing, you'll need to explicitly select Salesforce under the plus (+) button in the prompt.
 
 ## Claude
 
@@ -84,8 +83,11 @@ In paid versions of Claude, you use connectors to connect the client to MCP serv
     1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
     2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
     3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
-1. Under Authentication, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Create**.
-    1. ChatGPT will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to ChatGPT.
+1. In Advanced settings, paste the consumer key you copied from the external client app in **OAuth Client ID**, then click **Add**.
+2. Click **Connect** next to the connector you created.
+    1. Claude will redirect to the org containing the External Client App created in the previous step. If you’ve logged in already, the user challenge is skipped and the flow proceeds forward, obtaining an access token and sending it back to Claude.
+
+If authentication completed successfully, you can also click **Configure** to configure the tools available in the MCP server you’ve chosen, allowing you to adjust permission settings.
 
 ### Using Claude Desktop in Developer Mode
 
@@ -99,7 +101,7 @@ Claude Desktop can be configured using an [extension](https://www.anthropic.com/
 4. Enter the URL of the desired server in **Server URL**, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
     1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
     2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
-    3. Example: to use the `sobject-all` server in a scratch org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
+    3. Example: to use the `sobject-all` server in a sandbox org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/sobject-all`.
 5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
 6. Enable the extension using the toggle.
     1. If you encounter an error, quit and restart Claude.

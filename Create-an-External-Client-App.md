@@ -2,24 +2,28 @@
 
 Your Salesforce org will use an External Client App to register and enable third-party applications to integrate with your org using APIs and security controls.
 
-> **Note**: you need to create an External Client App to connect an MCP client. Do not attempt to use Connected Apps. Connected Apps are a legacy construct that do not work and will not be supported. External Client Apps represent the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5).
+> **Note**: an External Client App must be used to connect an MCP client to a Salesforce org. Do not attempt to use Connected Apps; they are a legacy construct that do not work and will not be supported. External Client Apps represent the [modern evolution of Connected Apps](https://help.salesforce.com/s/articleView?id=sf.connected_apps_and_external_client_apps_features.htm&type=5).
 
 ## Create an External Client App
+
+> **Note**: as of this writing, External Client Apps cannot be created in scratch orgs. To test in a scratch org, use the instructions below in a developer hub org to place the External Client App in a package, and install the package in the target scratch org.
 
 1. From Setup, in the Quick Find box, enter external client, and then select **External Client App Manager**.
 2. Click **New External Client App**.
 3. Fill out the Basic Information section.
 3. Expand the section labeled **API (Enable OAuth Settings)** and click the **Enable OAuth** checkbox.
 4. In Callback URL, enter the applicable URL.
-    1. Enter [https://oauth.pstmn.io/v1/callback](https://oauth.pstmn.io/v1/callback) to use Postman's MCP capability via HTTP (_not_ STDIO). If you happen to be using the web browser version of Postman, enter [https://oauth.pstmn.io/v1/browser-callback](https://oauth.pstmn.io/v1/browser-callback) instead. Consult Postman's documentation if you're unsure.
-    2. Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of an MCP client like Cursor or Claude.
-    3. Enter [https://claude.ai/api/mcp/auth_callback](https://claude.ai/api/mcp/auth_callback) if you plan to use the web-based version of Claude. (For other clients, consult the provider’s documentation for the callback URL.)
+    1. Enter [https://oauth.pstmn.io/v1/callback](https://oauth.pstmn.io/v1/callback) to use Postman's MCP capability via HTTP (_not_ STDIO). If you happen to be using the web browser version of Postman, enter [https://oauth.pstmn.io/v1/browser-callback](https://oauth.pstmn.io/v1/browser-callback) instead. Consult Postman's documentation if you're unsure how to proceed.
+    2. Enter [http://localhost:8080/oauth/callback](http://localhost:8080/oauth/callback) for a local installation of an MCP client like Cursor or Claude. This option is often used with developer tools.
+    3. Enter [https://claude.ai/api/mcp/auth_callback](https://claude.ai/api/mcp/auth_callback) if you plan to use the web-based version of Claude.
+    3. Enter [https://chatgpt.com/connector_platform_oauth_redirect](https://chatgpt.com/connector_platform_oauth_redirect) if you plan to use ChatGPT.
+    5. For other clients, consult the provider’s documentation for the callback URL.
 1. In OAuth Scopes, include the following:
     1. **Manage user data via APIs (api)**
     1. **Access the Salesforce API Platform (sfap_api)**
     1. **Perform requests at any time (refresh_token, offline_access)**
     1. **Access Einstein GPT services (einstein_gpt_api)**
-    1. ℹ️ This step will change when this feature becomes generally available. An additional OAuth scope will be required to use MCP.
+    1. ℹ️ This step will change when this feature becomes generally available; a different OAuth scope will be required to use MCP. This transition will require some level of manual migration.
 2. Under Security:
     1. Select **Issue JSON Web Token (JWT)-based access tokens for named users**. 
     2. Select **Require Proof Key for Code Exchange (PKCE) extension for Supported Authorization Flows**.

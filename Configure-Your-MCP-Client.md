@@ -69,14 +69,13 @@ You can now test the client’s connection to the MCP server using ChatGPT’s c
 
 ## Claude
 
-Since [Anthropic](https://www.anthropic.com/) authored the original [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing. The paid versions of Claude are easiest to configure, though developer modes exist that can work with a free account—as long as you also install Node and `mcp-remote`.
+Since [Anthropic](https://www.anthropic.com/) authored the original [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing.
 
 ### Paid Versions of Claude
 
 In paid versions of Claude, you use connectors to connect the client to MCP servers. This does not require any software to be installed locally.
 
-1. Go to **Settings** | **Connectors**, then 
-    1. If you’re on a Team or Enterprise plan, select Organization connectors.
+1. Go to **Admin Settings** | **Connectors**.
 2. Click **Add custom connector**.
 3. Enter a name for the connector, and an optional description.
 4. Enter the server URL, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.

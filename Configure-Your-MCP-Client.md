@@ -93,7 +93,7 @@ If authentication completed successfully, you can also click **Configure** to co
 
 Claude Desktop can be configured using an [extension](https://www.anthropic.com/engineering/desktop-extensions), which makes it easier to specify the options needed to authenticate.
 
-> **Note**: this option requires Node and `mcp-remote` to be installed. See the security note above re: the implications of doing this.
+> **Note**: Due to a recent change by Anthropic, this is the only option that works for testing Claude against a Salesforce sandbox.
 
 1. Download `salesforce-hosted-mcp-servers.mcpb` from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb). This is the extension for Salesforce Hosted MCP Servers.
 2. Double-click the `salesforce-hosted-mcp-servers.mcpb` file. The Claude desktop client opens and shows the Salesforce extension.

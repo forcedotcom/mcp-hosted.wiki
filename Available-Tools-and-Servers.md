@@ -73,3 +73,22 @@
 | sobject-reads | get_user_info | Get User Info | /chatter/users/me |
 | sobject-reads | list_recent_sobject_records | List records for sObject | /sobjects/{sobject-name} |
 | sobject-reads | soql_query | Execute SOQL Query | /query |
+| tableau-next | analyze_data | Execute a natural-language question via the Analytics Agent against a target SDM. Inputs: utterance (string), target_entity_type must be: sdm, target_entity_name_or_id (string; SDM apiName or id) | /services/data/{api_version}/tableau/analyze-semantic-data |
+| tableau-next | get_dashboard | Retrieve a single dashboard. | /services/data/{api_version}/tableau/dashboards/{dashboardIdOrApiName} |
+| tableau-next | get_semantic_model | Retrieve the profile of a single semantic model, including business preferences. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName} |
+| tableau-next | get_semantic_model_logical_view | Retrieve the structure of a single logical view. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/logical-views/{logicalViewIdOrApiName} |
+| tableau-next | get_semantic_model_metric | Retrieve the full definition of a single metric/KPI. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/metrics/{metricIdOrApiName} |
+| tableau-next | get_visualization | Retrieve a single visualization. | /services/data/{api_version}/tableau/visualizations/{visualisationIdOrApiName} |
+| tableau-next | list_dashboards | Enumerate Tableau Next dashboards (metadata only) for discovery and selection. | /services/data/{api_version}/tableau/dashboards |
+| tableau-next | list_semantic_model_calculated_dimensions | List calculated dimensions (user-defined expressions that yield categorical/date/text) in an SDM. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/calculated-dimensions |
+| tableau-next | list_semantic_model_calculated_measures | List calculated measures (user-defined numeric expressions/aggregations) in an SDM. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/calculated-measurements |
+| tableau-next | list_semantic_model_data_objects | List data objects/entities defined in a semantic model. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/dataObjects |
+| tableau-next | list_semantic_model_dimensions | List dimensions for a specific data object in an SDM (categorical/date/text fields used for grouping/slicing). | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/dataObjects/{dataObjectIdOrApiName}/dimensions |
+| tableau-next | list_semantic_model_measures | List measures for a specific data object in an SDM (numeric fields used for aggregation). | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/dataObjects/{dataObjectIdOrApiName}/measurements |
+| tableau-next | list_semantic_model_metrics | List business metrics/KPIs defined in an SDM. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/metrics |
+| tableau-next | list_semantic_model_relationships | List relationships between data objects in a semantic model. | /services/data/{api_version}/ssot/semantic/models/{modelIdOrApiName}/relationships |
+| tableau-next | list_semantic_models | Enumerate semantic models (SDMs) available to the caller. | /services/data/{api_version}/ssot/semantic/models |
+| tableau-next | list_visualizations | Enumerate visualizations/worksheets (metadata only) across Tableau Next. | /services/data/{api_version}/tableau/visualizations |
+| tableau-next | list_workspace_assets | List assets contained in a specific workspace. | /services/data/{api_version}/tableau/workspaces/{workspaceIdOrApiName}/assets |
+| tableau-next | list_workspaces | Enumerate workspaces or fetch one by id when provided. | /services/data/{api_version}/tableau/workspaces |
+| tableau-next | search_assets | Search for assets using a keyword and optional type filter to quickly discover relevant items. | /services/data/{api_version}/tableau/assets/query |

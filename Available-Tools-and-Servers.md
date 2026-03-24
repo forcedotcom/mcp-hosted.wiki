@@ -33,18 +33,18 @@ Full read, create, update, and delete access to Salesforce objects.
 
 | Tool | Description |
 |------|-------------|
-| `describe_global` | List all sObjects accessible to the current user |
-| `describe_sobject` | Get the schema for a specific sObject (fields, types, relationships) |
-| `soql_query` | Execute a SOQL query |
+| `describeGlobal` | List all sObjects accessible to the current user |
+| `describeSobject` | Get the schema for a specific sObject (fields, types, relationships) |
+| `soqlQuery` | Execute a SOQL query |
 | `find` | Execute a SOSL search across multiple objects |
-| `get_user_info` | Get the current user's identity and context |
-| `list_recent_sobject_records` | List recently viewed records for an sObject |
-| `get_related_records` | Retrieve related records via relationship traversal (multi-level) |
-| `create_sobject_record` | Create a record |
-| `update_sobject_record` | Update a record |
-| `update_related_record` | Update a related record via relationship traversal |
-| `delete_sobject_record` | Delete a record |
-| `delete_related_record` | Delete a related record via relationship traversal |
+| `getUserInfo` | Get the current user's identity and context |
+| `listRecentSobjectRecords` | List recently viewed records for an sObject |
+| `getRelatedRecords` | Retrieve related records via relationship traversal (multi-level) |
+| `createSobjectRecord` | Create a record |
+| `updateSobjectRecord` | Update a record |
+| `updateRelatedRecord` | Update a related record via relationship traversal |
+| `deleteSobjectRecord` | Delete a record |
+| `deleteRelatedRecord` | Delete a related record via relationship traversal |
 
 ### platform/sobject-reads
 
@@ -57,13 +57,13 @@ Read-only subset of sobject-all. Safe for broad access — no create, update, or
 
 | Tool | Description |
 |------|-------------|
-| `describe_global` | List all sObjects accessible to the current user |
-| `describe_sobject` | Get the schema for a specific sObject (fields, types, relationships) |
-| `soql_query` | Execute a SOQL query |
+| `describeGlobal` | List all sObjects accessible to the current user |
+| `describeSobject` | Get the schema for a specific sObject (fields, types, relationships) |
+| `soqlQuery` | Execute a SOQL query |
 | `find` | Execute a SOSL search across multiple objects |
-| `get_user_info` | Get the current user's identity and context |
-| `list_recent_sobject_records` | List recently viewed records for an sObject |
-| `get_related_records` | Retrieve related records via relationship traversal (multi-level) |
+| `getUserInfo` | Get the current user's identity and context |
+| `listRecentSobjectRecords` | List recently viewed records for an sObject |
+| `getRelatedRecords` | Retrieve related records via relationship traversal (multi-level) |
 
 ### platform/sobject-mutations
 
@@ -76,13 +76,13 @@ Create and update access (no delete).
 
 | Tool | Description |
 |------|-------------|
-| `describe_global` | List all sObjects accessible to the current user |
-| `describe_sobject` | Get the schema for a specific sObject (fields, types, relationships) |
-| `soql_query` | Execute a SOQL query |
+| `describeGlobal` | List all sObjects accessible to the current user |
+| `describeSobject` | Get the schema for a specific sObject (fields, types, relationships) |
+| `soqlQuery` | Execute a SOQL query |
 | `find` | Execute a SOSL search across multiple objects |
-| `create_sobject_record` | Create a record |
-| `update_sobject_record` | Update a record |
-| `update_related_record` | Update a related record via relationship traversal |
+| `createSobjectRecord` | Create a record |
+| `updateSobjectRecord` | Update a record |
+| `updateRelatedRecord` | Update a related record via relationship traversal |
 
 ### platform/sobject-deletes
 
@@ -95,12 +95,12 @@ Delete access only. Higher risk, and intended for use for specific workflows tha
 
 | Tool | Description |
 |------|-------------|
-| `describe_global` | List all sObjects accessible to the current user |
-| `describe_sobject` | Get the schema for a specific sObject (fields, types, relationships) |
-| `soql_query` | Execute a SOQL query |
+| `describeGlobal` | List all sObjects accessible to the current user |
+| `describeSobject` | Get the schema for a specific sObject (fields, types, relationships) |
+| `soqlQuery` | Execute a SOQL query |
 | `find` | Execute a SOSL search across multiple objects |
-| `delete_sobject_record` | Delete a record |
-| `delete_related_record` | Delete a related record via relationship traversal |
+| `deleteSobjectRecord` | Delete a record |
+| `deleteRelatedRecord` | Delete a related record via relationship traversal |
 
 ### platform/salesforce-api-context
 
@@ -190,9 +190,9 @@ Revenue Lifecycle Management — quoting, ordering, configuration, and asset man
 
 | Tool | Description |
 |------|-------------|
-| `describe_global` | List all sObjects accessible to the current user |
-| `describe_sobject` | Get the schema for a specific sObject (fields, types, relationships) |
-| `soql_query` | Execute a SOQL query |
+| `describeGlobal` | List all sObjects accessible to the current user |
+| `describeSobject` | Get the schema for a specific sObject (fields, types, relationships) |
+| `soqlQuery` | Execute a SOQL query |
 | `find` | Execute a SOSL search across multiple objects |
 | `load-instance` | Load Configuration Instance API |
 | `add-nodes` | Add Nodes Configurator API |

@@ -60,9 +60,7 @@ You can now test the client’s connection to the MCP server using ChatGPT’s c
 
 Since [Anthropic](https://www.anthropic.com/) authored the original [MCP specification](https://modelcontextprotocol.io/docs/getting-started/intro), [Claude](https://claude.com/product/overview) has strong support for the MCP protocol and works well for developer testing.
 
-### Paid Versions of Claude
-
-In paid versions of Claude, you use connectors to connect the client to MCP servers. This does not require any software to be installed locally.
+Claude uses connectors to connect to MCP servers. This does not require any software to be installed locally.
 
 1. Go to **Admin Settings** | **Connectors**.
 2. Click **Add custom connector**.
@@ -77,24 +75,7 @@ In paid versions of Claude, you use connectors to connect the client to MCP serv
 
 If authentication completed successfully, you can also click **Configure** to configure the tools available in the MCP server you’ve chosen, allowing you to adjust permission settings.
 
-### Using Claude Desktop in Developer Mode
-
-Claude Desktop can be configured using an [extension](https://www.anthropic.com/engineering/desktop-extensions), which makes it easier to specify the options needed to authenticate.
-
-> **Note**: Due to a recent change by Anthropic, this is the only option that works for testing Claude against a Salesforce sandbox.
-
-1. Download `salesforce-hosted-mcp-servers.mcpb` from this [GitHub repository](https://github.com/forcedotcom/mcp-hosted/blob/main/salesforce-hosted-mcp-servers.mcpb). This is the extension for Salesforce Hosted MCP Servers.
-2. Double-click the `salesforce-hosted-mcp-servers.mcpb` file. The Claude desktop client opens and shows the Salesforce extension.
-3. Click **Install**.
-4. Enter the URL of the desired server in **Server URL**, and substitute the SERVER-NAME from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers) as appropriate. Also, note that the first part of the URL is different if you're using a Developer org versus a scratch org or sandbox.
-    1. For a Developer org, use `https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>`.
-    2. For scratch or sandbox orgs, use `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
-    3. Example: to use the `platform/sobject-all` server in a sandbox org, enter `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/platform/sobject-all`.
-5. In **Consumer Key**, paste the consumer key that you saved from the external client app, then click **Save**. A toggle to enable the extension appears.
-6. Enable the extension using the toggle.
-    1. If you encounter an error, quit and restart Claude.
-
-You can now test the client’s connection to the MCP server using Claude’s chatbot features. 
+You can now test the client’s connection to the MCP server using Claude’s chatbot features.
 
 ## Cursor
 

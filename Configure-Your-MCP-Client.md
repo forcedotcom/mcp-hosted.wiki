@@ -2,17 +2,6 @@ You’ll need an MCP client to connect to the Salesforce hosted MCP server. Many
 
 > **Note**: if you're having trouble authenticating via the steps below, make sure to follow the previous steps to Log Into Your Target Org.
 
-## Optional: Install Node and MCP Remote
-
-Some applications can be configured to work with the Salesforce hosted MCP server with the help of the [mcp-remote package](https://www.npmjs.com/package/mcp-remote) and [Node.js](https://nodejs.org/en). The use of this locally-installed software works around limitations of the MCP client apps that do not support the full range of authentication options. Software installed locally is often helpful for developers experimenting with new capabilities.
-
-If you choose this path, install those packages as per their instructions from the respective web sites, and verify the installation via the command line or Terminal using the commands `node -v` and `npm -v`. (Each one should return successfully and show the version number of the installed software.)
-
-### Note on the Security of mcp-remote
-
-> **Important note**: `mcp-remote` acts as a proxy for every MCP request, so be sure that you are comfortable using that software as part of your configuration. Understand that you do so at your own risk.
-> Since it is open source, you have the option of inspecting the `mcp-remote` code directly. If you are not comfortable or confident in that open source option, select a different client that supports the required authentication—but be aware that it may require a paid account or license.
-
 ## Postman
 
 [Postman](https://learning.postman.com/docs/getting-started/overview/) can be configured to authenticate with the Salesforce hosted MCP server using OAuth 2.0 with PKCE (Proof Key for Code Exchange).
@@ -107,37 +96,33 @@ Claude Desktop can be configured using an [extension](https://www.anthropic.com/
 
 You can now test the client’s connection to the MCP server using Claude’s chatbot features. 
 
-## Cursor (Developer Mode)
+## Cursor
 
-Cursor is an AI-driven code editor that supports MCP.
+Cursor is an AI-driven code editor with native OAuth support for remote MCP servers. No additional software is required.
 
-> **Note**: this option requires Node and `mcp-remote` to be installed, since it is not possible to supply the Client ID in the configuration any other way. See the security note above re: the implications of doing this.
+> **Important**: You must add Cursor’s redirect URI to your External Client App’s allowed callback URLs: `cursor://anysphere.cursor-mcp/oauth/callback`
 
-1. Select **Cursor** | **Settings** | **Cursor Settings** | **MCP**
-2. Click **New MCP Server**. This creates a file called `mcp.json`.
-3. Replace the contents of `mcp.json` file with this code.
+1. In Salesforce Setup, edit your External Client App and add `cursor://anysphere.cursor-mcp/oauth/callback` to the list of allowed callback URLs.
+2. In Cursor, select **Cursor** | **Settings** | **Cursor Settings** | **MCP**.
+3. Click **New MCP Server**. This creates a file called `mcp.json`.
+4. Replace the contents of `mcp.json` file with this code.
 
 ```json
 {
     "mcpServers": {
         "Salesforce": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "mcp-remote@0.1.18",
-                "https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>",
-                "8080",
-                "--static-oauth-client-info",
-                "{\"client_id\":\"CONSUMER-KEY\",\"client_secret\":\"\"}"
-            ]
+            "url": "https://api.salesforce.com/platform/mcp/v1-beta.2/<SERVER-NAME>",
+            "auth": {
+                "CLIENT_ID": "CONSUMER-KEY"
+            }
         }
     }
 }
 ```
 
-1. Replace placeholder values in the `mcp.json` file.
-    1. If you're connecting to a scratch or sandbox org, change the URL to `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
-    2. Replace `SERVER-NAME` with a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
+5. Replace placeholder values in the `mcp.json` file.
+    1. If you’re connecting to a scratch or sandbox org, change the URL to `https://api.salesforce.com/platform/mcp/v1-beta.2/sandbox/<SERVER-NAME>`.
+    2. Replace `<SERVER-NAME>` with a server name from the [list of available servers](https://github.com/forcedotcom/mcp-hosted/wiki/Available-Tools-and-Servers).
     3. Replace `CONSUMER-KEY` with the consumer key that you saved from the external client app.
 
 This example `mcp.json` file is configured to connect Cursor to the sobject-all server in a Developer org.
@@ -146,21 +131,16 @@ This example `mcp.json` file is configured to connect Cursor to the sobject-all 
 {
     "mcpServers": {
         "Salesforce": {
-            "command": "npx",
-            "args": [
-                "-y",
-                "mcp-remote@0.1.18",
-                "https://api.salesforce.com/platform/mcp/v1-beta.2/platform/sobject-all",
-                "8080",
-                "--static-oauth-client-info",
-                "{\"client_id\":\"123my456consumer7890key\",\"client_secret\":\"\"}"
-            ]
+            "url": "https://api.salesforce.com/platform/mcp/v1-beta.2/platform/sobject-all",
+            "auth": {
+                "CLIENT_ID": "123my456consumer7890key"
+            }
         }
     }
 }
 ```
 
-You can now test the client's connection to the MCP server using Cursor’s sidebar. The sidebar uses a natural language chatbot-style interface.
+You can now test the client’s connection to the MCP server using Cursor’s sidebar. The sidebar uses a natural language chatbot-style interface.
 
 ### Troubleshooting with Cursor
 MCP is early in its evolution, and different clients have different levels of maturity. If you run into trouble with Cursor, try the following:
@@ -168,7 +148,6 @@ MCP is early in its evolution, and different clients have different levels of ma
 - Quit and restart Cursor; that can help the process it uses to recognize the server and its tools.
 	- Force quit if necessary.
 - Toggle the server on Cursor’s MCP Servers settings page a few times, waiting a few minutes in between each toggle.
-- Clear the local auth cache by executing `rm -rf ~/.mcp-auth` on the command line or in Terminal.
 
 ## Next Step
 

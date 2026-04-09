@@ -17,14 +17,14 @@ The fastest path from zero to a working MCP connection. Use this as a companion 
    - Scopes: `mcp_api` and `refresh_token`
    - Security: JWT tokens enabled, PKCE enabled, everything else off
 
-3. **Wait.** The ECA needs up to 30 minutes to propagate.
+1. **Wait a minute or so.** The ECA may need up to 30 minutes to propagate, but you should try after a minute or two.
 
-4. **Connect Postman.** Create an MCP request in Postman. Set the URL to:
+2. **Connect Postman.** Create an MCP request in Postman. Set the URL to:
    - Production/DE: `https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads`
    - Sandbox: `https://api.salesforce.com/platform/mcp/v1/sandbox/platform/sobject-reads`
    - ([Official Postman guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/postman.html))
 
-5. **Test.** Call `describeGlobal` or `getUserInfo` — no parameters needed. If you get results, you're connected.
+1. **Test.** Call `getUserInfo` — no parameters needed. If you get results, you're connected.
 
 ## Common Gotchas
 

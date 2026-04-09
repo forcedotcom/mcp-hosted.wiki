@@ -71,7 +71,7 @@ The MCP protocol doesn't support query parameters or headers for identifying whi
 - **Production vs. sandbox vs. scratch org differences** — these require different OAuth endpoints (`login.salesforce.com` vs. `test.salesforce.com`)
 - **Orgs that require My Domain login** — some orgs have disabled `login.salesforce.com` entirely, so we need to encode the custom domain in the URL
 
-This is consistent with how Salesforce authentication has always worked. For the full technical deep dive on why the URL is structured this way, see [Why Sandbox URLs Are Different](https://github.com/forcedotcom/mcp-hosted/wiki/writeup-sandbox-urls).
+This is consistent with how Salesforce authentication has always worked.
 
 ### URL Reference
 

@@ -47,10 +47,7 @@ The wiki should **not duplicate** what official docs cover. When touching the sa
 - **Architecture-and-Patterns.md** — Decision frameworks (outline stage)
 - **Where-to-Find-Documentation.md** — Three-source model explained
 
-### Technical Deep Dives
-- **writeup-sandbox-urls.md** — Technical rationale for URL path-based routing
-
-Images are stored in the `images/` directory.
+Images are stored in the `images/` directory (including documentation-level illustrations and My Domain screenshots).
 
 ## Key Technical Details
 

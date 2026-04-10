@@ -1,5 +1,6 @@
 **Getting Started**
 - [Quick Start Guide](Quick-Start-Guide)
+- [See It in Action](See-It-in-Action)
 - [Confirming Availability](Confirming-Availability)
 - [Configuring an External Client App](Configuring-an-External-Client-App)
 - [Connecting Your MCP Client](Connecting-Your-MCP-Client)

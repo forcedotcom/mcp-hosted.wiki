@@ -1,5 +1,3 @@
-# Client Tips and Troubleshooting
-
 ## Is It the Client or the Server?
 
 This is always the first question when something isn't working. The answer determines where to look.

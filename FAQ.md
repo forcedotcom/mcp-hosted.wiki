@@ -32,9 +32,9 @@ It depends on the client:
 
 ## Does MCP use an LLM on the Salesforce side?
 
-No. The MCP server is completely **deterministic**. It receives structured tool calls and returns structured data — no language model processes requests or responses on the Salesforce side. The LLM is entirely on the client side (Claude, ChatGPT, etc.).
+No. The processing of the MCP server is completely deterministic. It receives structured tool calls and returns matching data — no language model processes requests or responses on the Salesforce side. The LLM is entirely on the client side (Claude, ChatGPT, etc.).
 
-This is an important distinction. When you call a tool in Postman, you're making a direct API call to Salesforce. The "intelligence" comes from the client, not the server.
+This is an important distinction. When you call a tool in Postman, you're making a direct API call to Salesforce. The intelligence comes from the client, not the server.
 
 ## What permissions does the agent have?
 
@@ -47,7 +47,7 @@ The external agent gets **the same permissions as the human who authenticates** 
 
 If the user can't do it in the Lightning UI or via the REST API, they can't do it via MCP. If the agent updates a record, the authenticated user's name appears in the audit trail as the editor.
 
-Want to give the agent *less* access than the user normally has? See [Security and Permissions](https://github.com/forcedotcom/mcp-hosted/wiki/Security-and-Permissions) for strategies including read-only servers, Named Queries, and custom Apex tools.
+Want to give the agent *less* access than the user normally has? See [Security and Permissions](https://github.com/forcedotcom/mcp-hosted/wiki/Security-and-Permissions) for strategies including read-only servers, Named Queries, and custom Apex tools, and more.
 
 ## Can I restrict which tools are available?
 
@@ -55,4 +55,4 @@ Yes. Three approaches, in order of simplicity:
 
 1. **Choose a more restrictive standard server** — Use `platform/sobject-reads` instead of `platform/sobject-all` to eliminate write operations entirely.
 2. **Create a custom server** — Bundle only the tools you want into a [custom MCP server](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html) with exactly the capabilities you need.
-3. **Restrict at the ECA level** — Use [profile and permission set assignments](https://help.salesforce.com/s/articleView?id=sf.external_client_apps_policy.htm) on the External Client App to control which users can authenticate through which clients.
+3. **Restrict at the ECA level** — Use [profile and permission set assignments](https://help.salesforce.com/s/articleView?id=xcloud.preauth_user_app_access_through_eca.htm&type=5) on the External Client App to control which users can authenticate through which clients.

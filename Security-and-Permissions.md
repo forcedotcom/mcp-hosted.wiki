@@ -2,7 +2,7 @@
 
 Security is the concern that nearly every pilot and beta customer raises first. They want to know: if I connect an AI agent to my Salesforce org, what can it do? Can it go haywire and delete data? Can it access records it shouldn't?
 
-These are the right questions. This page addresses them directly.
+This page is meant to addresses those concerns.
 
 ## The Default: Your Permissions, No More, No Less
 
@@ -19,7 +19,7 @@ If you can't do it in the Lightning UI or over the REST API, you can't do it via
 
 ## Building Confidence: Incremental Permission Strategies
 
-We understand the concern. This is early in enterprise AI adoption, and organizations rightly want to move incrementally. Here are strategies to dial back what the agent can do, even within the bounds of the user's existing permissions.
+Since we’re early in the aged enterprise AI adoption, many organizations rightly want to move incrementally. Here are strategies to dial back what the agent can do, even within the bounds of the user's existing permissions.
 
 ### Start Read-Only
 
@@ -31,7 +31,7 @@ This is where most organizations should start. A read-only chatbot that can answ
 
 ### Use Named Queries for Controlled Data Access
 
-[Named Queries](https://help.salesforce.com/s/articleView?id=sf.named_queries.htm) are a recent Salesforce feature that works like stored procedures in a database. An administrator defines a specific SOQL query — exactly which objects, fields, filters, and relationships are included — and exposes it as a reusable, named API.
+[Named Queries](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_named_query_intro.htm) are a recent Salesforce feature that works like stored procedures in a database. An administrator defines a specific SOQL query — exactly which objects, fields, filters, and relationships are included — and exposes it as a reusable, named API.
 
 When you create a custom MCP tool backed by a Named Query, the administrator has **complete control** over what gets queried. The agent calls the tool; the tool executes the predefined query; there's no room for the agent to access anything outside what the admin specified. This is a powerful way to provide data access without exposing the full SOQL query capability.
 
@@ -49,7 +49,7 @@ Custom tools let you implement business logic that goes beyond what the standard
 
 ### Restrict Access at the ECA Level
 
-External Client Apps can be linked to [profiles and permission sets](https://help.salesforce.com/s/articleView?id=sf.external_client_apps_policy.htm). This means you can control **which users can authenticate through which clients**:
+External Client Apps can be linked to [profiles and permission sets](https://help.salesforce.com/s/articleView?id=xcloud.preauth_user_app_access_through_eca.htm&type=5). This means you can control **which users can authenticate through which clients**:
 
 - The IT team gets permission to use Cursor for development
 - Sales reps can only access through Claude for CRM queries
@@ -69,7 +69,7 @@ The auth code flow requires a human to authenticate in a browser. Their identity
 - The user's permissions are the ceiling for what the agent can do
 - There's no path for autonomous, unsupervised access
 
-We have no plans to support client credentials flow, service accounts, or machine-to-machine authentication for MCP. The human stays at the wheel.
+As of this writing, we have no plans to support client credentials flow, service accounts, or machine-to-machine authentication for MCP. For the time being, the human stays at the wheel.
 
 ### Why PKCE Is Required
 
@@ -116,15 +116,3 @@ What these products offer:
 - **Compliance solutions** — Particularly valuable for regulated industries (financial services, healthcare) and regions with strict data handling requirements (EU)
 
 Salesforce has strong built-in security controls, but many other platforms don't. Enterprises that deploy MCP across multiple vendors — connecting agents to Salesforce, Snowflake, internal APIs, and third-party services — may benefit from a gateway that provides **consistent governance across all their MCP servers**, not just ours.
-
-## Accelerating Human Productivity
-
-The phrase "human in the loop" undersells what's actually happening with MCP. The human isn't a checkpoint in an automated pipeline — they're the driver. A better framing: **human at the wheel**.
-
-Steve Jobs famously called the personal computer "[a bicycle for the mind](https://www.youtube.com/watch?v=ob_GX50Za6c)" — a tool that amplified human capability beyond what was possible working by hand. MCP takes this further. If personal computers were bicycles, AI-assisted workflows through MCP are motorcycles and cars — vehicles with powered engines. We can now cover ground that was previously impractical, not just faster but in entirely new directions.
-
-But these vehicles are not autonomous. They don't decide where to go on their own. We make those decisions based on what we know about our business, our customers, and our market. The extra speed helps because the pace of business increases every day.
-
-It took more than 50 years for seat belt mandates in automobiles. In AI, safety controls are evolving in months, not decades. MCP itself is a safety mechanism — structured tool calls replace unstructured API access. As MCP clients evolve, expect improvements in confirming actions with humans before taking them. We will continue prioritizing safety and human control over autonomous action.
-
-A longer version of this perspective is available as a [separate essay](https://github.com/forcedotcom/mcp-hosted) for those interested in the broader implications.

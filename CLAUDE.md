@@ -44,7 +44,6 @@ The wiki should **not duplicate** what official docs cover. When touching the sa
 - **FAQ.md** — Common questions and quick answers
 - **Known-Limitations.md** — Current constraints and workarounds
 - **Client-Tips-and-Troubleshooting.md** — Per-client tips
-- **Architecture-and-Patterns.md** — Decision frameworks (outline stage)
 - **Where-to-Find-Documentation.md** — Three-source model explained
 
 Images are stored in the `images/` directory (including documentation-level illustrations and My Domain screenshots).

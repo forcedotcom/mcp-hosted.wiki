@@ -49,5 +49,4 @@ The following steps aren’t strictly sequential — you can handle prerequisite
 - [FAQ](https://github.com/forcedotcom/mcp-hosted/wiki/FAQ) — Common questions and quick answers
 - [Known Limitations](https://github.com/forcedotcom/mcp-hosted/wiki/Known-Limitations) — Current constraints and workarounds
 - [Client Tips and Troubleshooting](https://github.com/forcedotcom/mcp-hosted/wiki/Client-Tips-and-Troubleshooting) — Per-client tips and the "is it the client or the server?" workflow
-- [Architecture and Patterns](https://github.com/forcedotcom/mcp-hosted/wiki/Architecture-and-Patterns) — Decision frameworks for server design and tool curation
 - [Where to Find Documentation](https://github.com/forcedotcom/mcp-hosted/wiki/Where-to-Find-Documentation) — Three-source model explained

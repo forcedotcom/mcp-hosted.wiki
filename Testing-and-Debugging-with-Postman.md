@@ -74,7 +74,7 @@ The response shows the matching Account records with all requested fields.
 
 Once you've successfully tested these basic tools, you can explore other available tools:
 
-- `describeSObject` — Get detailed metadata about a specific Salesforce object
+- `getObjectSchema` — Get detailed metadata about a specific Salesforce object
 - `getRelatedRecords` — Retrieve related records for a given record
 - `listRecentSobjectRecords` — Get recently viewed records of a specific object type
 - `find` — Search across multiple objects using SOSL

@@ -10,13 +10,13 @@ Every MCP client requires the same three pieces of information:
 2. **OAuth Client ID** — the consumer key from your [External Client App](https://github.com/forcedotcom/mcp-hosted/wiki/Configuring-an-External-Client-App)
 3. **OAuth Client Secret** — from the same ECA (see [why secrets matter](https://github.com/forcedotcom/mcp-hosted/wiki/Configuring-an-External-Client-App#why-require-a-client-secret))
 
-That's it. The specifics of *where* you enter these values differ by client, but the information itself is consistent.
+The specifics of *where* you enter these values differ by client, but the information itself is consistent.
 
 ## A Note on Terminology
 
 Different MCP clients use different terms for essentially the same thing. ChatGPT calls them "connectors" or "apps." Claude calls them "connectors." Cursor uses a JSON configuration file. Postman treats them as a type of request.
 
-Don't get hung up on naming — these are relatively arbitrary terms in a young ecosystem. At the end of the day, every client does the same three things:
+Try not to get hung up on the naming — these are relatively arbitrary terms in a young ecosystem. At the end of the day, every client does the same three things:
 
 1. Establishes an MCP-based connection to Salesforce
 2. Uses the protocol to discover and call tools
@@ -69,10 +69,9 @@ Microsoft has announced MCP support for Copilot Studio and the broader Copilot e
 The MCP protocol doesn't support query parameters or headers for identifying which server or org type you're connecting to during the initial discovery phase. Everything must be expressed in the **URL path**. We also need to account for:
 
 - **Production vs. sandbox vs. scratch org differences** — these require different OAuth endpoints (`login.salesforce.com` vs. `test.salesforce.com`)
-- **Orgs that require My Domain login** — some orgs have disabled `login.salesforce.com` entirely, so we need to encode the custom domain in the URL
+- **Orgs that require My Domain login** — some orgs have disabled `login.salesforce.com` entirely, so the custom domain needs to be encoded in the URL
 
 This is consistent with how Salesforce authentication has always worked.
-
 ### URL Reference
 
 **Developer Edition orgs:**

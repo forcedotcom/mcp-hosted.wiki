@@ -51,5 +51,5 @@ The tips below supplement the official docs with community-observed patterns spe
 
 - **Switching between orgs?** Clear or refresh your OAuth tokens. Tokens from one org won't work with another.
 - **Server not responding?** Check that the correct server is toggled on in **Setup → API Catalog → MCP Servers**. Activation can take up to 2 minutes.
-- **Permission errors?** Verify your user has the correct profile or permission set to use the External Client App. ECAs can be [restricted to specific profiles](https://help.salesforce.com/s/articleView?id=sf.external_client_apps_policy.htm).
+- **Permission errors?** Verify your user has the correct profile or permission set to use the External Client App. ECAs can be [restricted to specific profiles](https://help.salesforce.com/s/articleView?id=xcloud.preauth_user_app_access_through_eca.htm&type=5).
 - **New ECA not working?** Propagation takes up to 30 minutes. See [Known Limitations](https://github.com/forcedotcom/mcp-hosted/wiki/Known-Limitations).

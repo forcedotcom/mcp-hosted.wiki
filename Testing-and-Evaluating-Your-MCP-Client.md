@@ -50,14 +50,13 @@ If these work, your authentication, permissions, and server connection are all f
 
 Popular LLMs are sufficiently trained on common Salesforce objects and APIs. They can write SOQL, navigate object relationships, and interact with standard fields reliably. The simple validation prompts above work well because the LLM already understands what an Account or Opportunity is.
 
-What these models have **no way to know** is the specifics of your org:
+What these models have no way to know is the specifics of your org:
 
-- Your custom objects and fields
-- Your business processes and workflows
-- Company-specific jargon and terminology
+- Company-specific jargon or policies not captured by data
+- Industry terminology
 - Internal policies about how data should be handled
 
-The MCP server provides tools like `describeSobject` and `getObjectSchema` that project your org's data model to the LLM at runtime. But the quality of that projection depends heavily on your metadata. **Field labels and descriptions are the primary input** the LLM uses to understand your org. If your custom fields have cryptic API names and no descriptions, the agent will struggle. Investing in clear, descriptive metadata pays dividends across every MCP interaction.
+The MCP server provides tools like `getObjectSchema` that project your org's data model to the LLM at runtime. But the quality of that projection depends heavily on your metadata. **Field labels and descriptions are the primary input** the LLM uses to understand your org. If your custom fields have cryptic API names and no descriptions, the agent will struggle. Investing in clear, descriptive metadata pays dividends across every MCP interaction.
 
 Some MCP clients support constructs like "skills" or system prompts that can wrap MCP tools with additional context — company glossaries, process documentation, or persona-specific instructions. Whether that's practical depends on the specific client and your use case. Evaluate on a case-by-case basis.
 
@@ -67,7 +66,7 @@ We recommend an incremental approach. Customers who jump straight to full read-w
 
 **1. Experiment in a sandbox**
 
-Start with `platform/sobject-reads` in a sandbox or Developer Edition org. This is completely risk-free — no data can be modified. Use Postman alongside your chosen client to isolate server behavior from LLM interpretation. Build a sense for which prompts work well and which need refinement.
+Start with `platform/sobject-reads` in a sandbox or Developer Edition org. This is risk-free, no data can be modified. Use Postman alongside your chosen client to isolate server behavior from LLM interpretation. Build a sense for which prompts work well and which need refinement.
 
 **2. Early adopter group**
 
@@ -75,7 +74,7 @@ Roll out to a small group of power users — people who understand your data mod
 
 **3. Expand to read-write**
 
-Once confidence is built, consider `platform/sobject-all` or a custom server with selected write capabilities. Custom tools — backed by [Named Queries](https://help.salesforce.com/s/articleView?id=sf.named_queries.htm), Flows, or Apex — can constrain what the agent can modify, giving you precise control over which operations are available. This is often preferable to exposing the full `sobject-all` tool set.
+Once confidence is built, consider `platform/sobject-all` or a custom server with selected write capabilities. Custom tools — backed by [Named Queries](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/resources_named_query_intro.htm), Flows, or Apex — can constrain what the agent can modify, giving you precise control over which operations are available. This is often preferable to exposing the full `sobject-all` tool set.
 
 **4. Broader transformation**
 

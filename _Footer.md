@@ -1,0 +1,1 @@
+<div align="center"><sub><a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers">Read the official documentation</a> · <a href="https://help.salesforce.com/s/support">Open a support case</a></sub></div>

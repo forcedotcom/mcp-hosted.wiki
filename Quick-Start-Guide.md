@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 The fastest path from zero to a working MCP connection. Use this as a companion to the [official setup documentation](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html) — we tell you what to choose; they tell you how.
 
 ## Prerequisites

@@ -1,5 +1,3 @@
-# Where to Find Documentation
-
 ## The Three-Source Model
 
 We maintain three layers of documentation for Salesforce's hosted MCP servers, each with a distinct purpose. Think of it like buying a car:

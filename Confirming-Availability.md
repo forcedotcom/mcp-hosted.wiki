@@ -1,5 +1,3 @@
-# Confirming Availability
-
 Before connecting an MCP client, you should confirm that your Salesforce org can use hosted MCP servers and that the servers you need are activated.
 
 ## Is Your Org Eligible?

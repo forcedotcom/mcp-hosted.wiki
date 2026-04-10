@@ -1,5 +1,3 @@
-# Testing and Debugging with Postman
-
 [Once you've configured Postman with OAuth 2.0 authentication for Salesforce](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/postman.html), you can test the MCP server by calling its tools directly. This is the single most valuable debugging tool at your disposal — and it's free.
 
 ## Why Postman First?

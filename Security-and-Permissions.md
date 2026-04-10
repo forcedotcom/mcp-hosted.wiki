@@ -1,5 +1,3 @@
-# Security and Permissions
-
 Security is the concern that nearly every pilot and beta customer raises first. They want to know: if I connect an AI agent to my Salesforce org, what can it do? Can it go haywire and delete data? Can it access records it shouldn't?
 
 This page is meant to addresses those concerns.

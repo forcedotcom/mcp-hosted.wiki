@@ -1,5 +1,3 @@
-# Known Limitations
-
 These are current constraints to be aware of when working with Salesforce's hosted MCP servers. We'll update this page as limitations are addressed in future releases.
 
 ## External Client Apps in Scratch Orgs

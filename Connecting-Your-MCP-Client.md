@@ -1,5 +1,3 @@
-# Connecting Your MCP Client
-
 The [official client connection guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html) covers per-client setup instructions. This page provides the context around those instructions: what information you need, why the URL patterns look the way they do, and how to think about the connection process regardless of which client you use.
 
 ## What You'll Need

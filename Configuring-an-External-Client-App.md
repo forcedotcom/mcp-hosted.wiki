@@ -1,5 +1,3 @@
-# Configuring an External Client App
-
 The [official setup guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html) walks through the step-by-step process of creating an External Client App (ECA) for MCP. This page is intended to explain more about *why* each setting is relevant.
 
 ## Why an External Client App?

@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 ## What changed from beta to GA?
 
 Three things changed:

@@ -1,5 +1,3 @@
-# Testing and Evaluating Your MCP Client
-
 Once your MCP client is connected and authenticated, the natural impulse is to start asking it questions. That's the right instinct — but there's a difference between confirming the connection works and understanding how to get real value from it. This page covers both.
 
 ## Validating Connectivity

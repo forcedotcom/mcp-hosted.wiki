@@ -36,5 +36,7 @@ The fastest path from zero to a working MCP connection. Use this as a companion 
 ## Next Steps
 
 - Switch to `platform/sobject-all` for full read/write access
-- Connect a richer client like [Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) or [Cursor](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/cursor.html)
+- Connect a richer client like [Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html) (see below) or [Cursor](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/cursor.html)
 - Read [Testing and Evaluating Your MCP Client](https://github.com/forcedotcom/mcp-hosted/wiki/Testing-and-Evaluating-Your-MCP-Client) for rollout planning
+
+[![Sales Demo • MCP Server](https://img.youtube.com/vi/Jr4TwK_l-V8/maxresdefault.jpg)](https://www.youtube.com/watch?v=Jr4TwK_l-V8) 

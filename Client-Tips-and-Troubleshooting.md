@@ -26,7 +26,6 @@ The tips below supplement the official docs with community-observed patterns spe
 
 - **Manage connectors** in **Admin Settings → Connectors**. Each connector represents one MCP server connection.
 - **Configure tool permissions.** After connecting, click **Configure** to adjust which tools are available. This is useful if you want to disable specific tools without switching to a different server.
-- **Web vs. Desktop callback URLs differ.** Claude web uses `https://claude.ai/api/mcp/auth_callback`. Claude Desktop uses a localhost callback. Make sure the correct URL is in your ECA.
 - **Prompt templates work.** If you're using `platform/sobject-all`, Claude supports prompt templates.
 - [Salesforce setup guide for Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html)
 

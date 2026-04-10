@@ -1,6 +1,4 @@
-# Salesforce Hosted MCP Servers — Community Wiki
-
-## What This Wiki Is (and Isn't)
+## Purpose of This Wiki
 
 Think of this wiki as the “director’s commentary” for Salesforce's hosted MCP servers. It provides opinionated guidance, advanced patterns, and community tips that complement the official documentation. Where we touch on topics that the official docs also cover, we add extra context explaining *why* something matters — just like the director's commentary on a DVD. The official docs will tell you what to do; where possible, this wiki tells you why we made the choices we made, and what we’ve learned from working with customers and partners along the way.
 

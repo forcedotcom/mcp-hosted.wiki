@@ -110,22 +110,19 @@ Multiple callback URLs in a single ECA are technically possible, but we don’t 
 
 Each MCP client has its own callback URL. Here are the common ones for quick reference:
 
-| Client            | Callback URL                                       |
-| -–––––––– | ––––––––––––––––––––––––– |
-| Postman (desktop) | `https://oauth.pstmn.io/v1/callback`               |
-| Postman (web)     | `https://oauth.pstmn.io/v1/browser-callback`       |
-| Claude (web)      | `https://claude.ai/api/mcp/auth_callback`          |
-| Cursor            | `cursor://anysphere.cursor-mcp/oauth/callback`     |
-| ChatGPT           | Copy from ChatGPT’s Advanced settings (may change) |
-| Other clients     | Consult the provider’s documentation               |
+- **Postman (desktop):** `https://oauth.pstmn.io/v1/callback`
+- **Postman (web):** `https://oauth.pstmn.io/v1/browser-callback`
+- **Claude (web):** `https://claude.ai/api/mcp/auth_callback`
+- **Cursor:** `cursor://anysphere.cursor-mcp/oauth/callback`
+- **ChatGPT:** Copy from ChatGPT’s Advanced settings (may change)
+- **Other clients:** Consult the provider’s documentation
 
 Callback URLs change as clients evolve. When in doubt, check the client’s own documentation for the current value.
 
 ## Scope Changes from Beta to GA
 
-| Beta Scopes | GA Scopes |
-|-––––––|-–––––|
-| `api` `sfap_api` `refresh_token` `einstein_gpt_api` | `mcp_api` `refresh_token` |
+- **Beta:** `api`, `sfap_api`, `refresh_token`, `einstein_gpt_api`
+- **GA:** `mcp_api`, `refresh_token`
 
 If you’re migrating from the beta, update the scopes in both your External Client App and in each connected MCP client. The old scopes will not work with the GA service (represented by a different URL).
 

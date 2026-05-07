@@ -58,7 +58,9 @@ Rather than replicating per-client configuration steps (which go stale fast as c
 
 ### Microsoft Copilot
 
-Microsoft has announced MCP support for Copilot Studio and the broader Copilot ecosystem. Support is still maturing — check Microsoft's documentation for the latest on MCP client capabilities and configuration.
+- [Salesforce setup guide for Microsoft Copilot](https://github.com/forcedotcom/mcp-hosted/wiki/Connecting-Microsoft-Copilot)
+- [Microsoft: Connect your agent to an existing MCP server](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
+- Note: Requires Copilot Studio (enterprise). The consumer Copilot app does not support MCP connections.
 
 ## Understanding the URL Patterns
 
